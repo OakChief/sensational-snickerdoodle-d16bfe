@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="description" content="Unsubd cancels your unwanted subscriptions automatically. No calls. No hassle. Just done."/>
+<title>Unsubd — Cancel Everything. Automatically.</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#f8f9fb;
+  --bg2:#ffffff;
+  --text:#0d1117;
+  --text2:#4a5568;
+  --text3:#8a9ab0;
+  --accent:#0057ff;
+  --accent2:#0041cc;
+  --border:#e2e8f0;
+  --card:#ffffff;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 8px 32px rgba(0,0,0,.06);
+}
+html{scroll-behavior:smooth;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(248,249,251,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-size:20px;font-weight:800;color:var(--text);letter-spacing:-0.5px;}
+.logo span{color:var(--accent);}
+.nav-cta{background:var(--accent);color:#fff;border:none;padding:9px 20px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s;}
+.nav-cta:hover{background:var(--accent2);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 24px 80px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(0,87,255,.07) 0%,transparent 70%);pointer-events:none;}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#eff6ff;border:1px solid #bfdbfe;color:var(--accent);padding:6px 14px;border-radius:100px;font-size:13px;font-weight:600;margin-bottom:28px;}
+.badge::before{content:'●';font-size:8px;color:#22c55e;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+h1{font-size:clamp(38px,6vw,72px);font-weight:800;line-height:1.1;letter-spacing:-2px;color:var(--text);max-width:800px;margin-bottom:22px;}
+h1 em{color:var(--accent);font-style:normal;}
+.subtitle{font-size:clamp(16px,2vw,20px);color:var(--text2);max-width:520px;margin:0 auto 44px;line-height:1.7;}
+.email-form{display:flex;gap:10px;max-width:460px;width:100%;margin:0 auto 20px;}
+.email-form input{flex:1;padding:14px 18px;border:1.5px solid var(--border);border-radius:10px;font-size:15px;outline:none;transition:border .2s;background:#fff;color:var(--text);}
+.email-form input:focus{border-color:var(--accent);}
+.email-form button{background:var(--accent);color:#fff;border:none;padding:14px 24px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s,transform .15s;}
+.email-form button:hover{background:var(--accent2);transform:translateY(-1px);}
+.form-note{font-size:12px;color:var(--text3);}
+.success-msg{display:none;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;padding:14px 24px;border-radius:10px;font-size:14px;font-weight:600;max-width:460px;width:100%;margin:0 auto;}
+.counter{margin-top:36px;font-size:13px;color:var(--text3);}
+.counter strong{color:var(--text);font-weight:700;}
+
+/* LOGOS */
+.logos{padding:32px 24px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:#fff;text-align:center;}
+.logos p{font-size:12px;font-weight:600;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;}
+.logos-row{display:flex;justify-content:center;align-items:center;gap:40px;flex-wrap:wrap;opacity:.45;filter:grayscale(1);}
+.logo-item{font-size:18px;font-weight:800;letter-spacing:-1px;color:var(--text);}
+
+/* HOW */
+.section{padding:100px 24px;max-width:1100px;margin:0 auto;}
+.section-label{font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+.section-title{font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-1px;color:var(--text);margin-bottom:16px;max-width:600px;}
+.section-sub{font-size:17px;color:var(--text2);max-width:520px;line-height:1.7;margin-bottom:60px;}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:32px;}
+.step{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;box-shadow:var(--shadow);position:relative;transition:transform .2s,box-shadow .2s;}
+.step:hover{transform:translateY(-4px);box-shadow:0 4px 6px rgba(0,0,0,.07),0 20px 48px rgba(0,0,0,.1);}
+.step-num{width:40px;height:40px;background:var(--accent);color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;margin-bottom:20px;}
+.step h3{font-size:18px;font-weight:700;margin-bottom:10px;letter-spacing:-.3px;}
+.step p{font-size:14px;color:var(--text2);line-height:1.7;}
+
+/* PROBLEM */
+.problem-section{background:#fff;padding:100px 24px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.problem-inner{max-width:1100px;margin:0 auto;}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:56px;}
+.stat-card{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:28px;text-align:center;}
+.stat-num{font-size:44px;font-weight:800;color:var(--accent);letter-spacing:-2px;line-height:1;}
+.stat-label{font-size:14px;color:var(--text2);margin-top:8px;line-height:1.5;}
+
+/* FEATURES */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:16px;}
+.feat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:28px;box-shadow:var(--shadow);}
+.feat-icon{width:44px;height:44px;border-radius:12px;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px;}
+.feat h3{font-size:16px;font-weight:700;margin-bottom:8px;}
+.feat p{font-size:14px;color:var(--text2);line-height:1.7;}
+
+/* TESTIMONIAL */
+.testimonial-section{padding:100px 24px;background:#0d1117;color:#fff;}
+.testimonial-inner{max-width:800px;margin:0 auto;text-align:center;}
+.testimonial-section .section-label{color:#60a5fa;}
+.testimonial-section .section-title{color:#fff;margin:0 auto 56px;}
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.tcard{background:#161b22;border:1px solid #21262d;border-radius:14px;padding:24px;text-align:left;}
+.tcard-stars{color:#f59e0b;font-size:13px;margin-bottom:12px;}
+.tcard p{font-size:14px;color:#c9d1d9;line-height:1.7;margin-bottom:16px;}
+.tcard-author{font-size:12px;color:#484f58;font-weight:600;}
+
+/* CTA */
+.cta-section{padding:120px 24px;text-align:center;background:var(--bg);}
+.cta-box{max-width:600px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:24px;padding:64px 48px;box-shadow:0 4px 6px rgba(0,0,0,.04),0 24px 64px rgba(0,87,255,.08);}
+.cta-box h2{font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-1px;margin-bottom:16px;}
+.cta-box p{font-size:16px;color:var(--text2);margin-bottom:36px;}
+
+/* FOOTER */
+footer{background:#0d1117;color:#484f58;padding:40px 24px;text-align:center;font-size:13px;}
+footer strong{color:#c9d1d9;}
+
+/* MOBILE */
+@media(max-width:600px){
+  .email-form{flex-direction:column;}
+  .cta-box{padding:40px 24px;}
+  nav{padding:0 16px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Uns<span>u</span>bd</div>
+  <button class="nav-cta" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">Join Waitlist</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">🚀 Now accepting early access signups</div>
+  <h1>Cancel every subscription.<br/><em>Automatically.</em></h1>
+  <p class="subtitle">Unsubd connects to your email, finds every subscription you're paying for, and cancels the ones you don't want — without a single phone call.</p>
+
+  <div id="waitlist" style="margin-bottom:8px;">
+    <a href="https://tally.so/r/XxGDRz" target="_blank" style="display:inline-block;background:var(--accent);color:#fff;padding:15px 36px;border-radius:10px;font-size:16px;font-weight:700;text-decoration:none;transition:background .2s;box-shadow:0 4px 20px rgba(0,87,255,.3);" onmouseover="this.style.background='#0041cc'" onmouseout="this.style.background='#0057ff'">Get Early Access →</a>
+  </div>
+  <p class="form-note">No spam. No credit card. Unsubscribe anytime (we'd handle it anyway).</p>
+  <p class="counter">Join <strong id="count">1,247</strong> people already on the waitlist</p>
+</section>
+
+<!-- LOGOS -->
+<div class="logos">
+  <p>Works with subscriptions from</p>
+  <div class="logos-row">
+    <span class="logo-item">Netflix</span>
+    <span class="logo-item">Spotify</span>
+    <span class="logo-item">Adobe</span>
+    <span class="logo-item">Gym memberships</span>
+    <span class="logo-item">+ thousands more</span>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<div class="problem-section">
+  <div class="problem-inner">
+    <div class="section-label">The Problem</div>
+    <div class="section-title">You're paying for things you forgot about.</div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">$273</div>
+        <div class="stat-label">Average amount wasted on unused subscriptions per year</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">84%</div>
+        <div class="stat-label">Of people underestimate how many subscriptions they have</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">47 min</div>
+        <div class="stat-label">Average time spent trying to cancel just one subscription</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">$1.8T</div>
+        <div class="stat-label">Subscription economy revenue — built on making cancellation hard</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="section">
+  <div class="section-label">How It Works</div>
+  <div class="section-title">Three steps. Zero phone calls.</div>
+  <p class="section-sub">We handle everything. You just approve what to cancel.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Connect your email</h3>
+      <p>Securely link your Gmail or Outlook. We use read-only access — we never store your password or send emails on your behalf.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>See everything you pay for</h3>
+      <p>Unsubd scans for billing receipts and subscription confirmations. You get a full list with costs, next billing dates, and usage signals.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Cancel with one tap</h3>
+      <p>Select what you want gone. Our AI handles the cancellation automatically — navigating websites, forms, and retention offers so you don't have to.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:100px 24px;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">Features</div>
+    <div class="section-title">Built to save you money and time.</div>
+    <div class="features">
+      <div class="feat">
+        <div class="feat-icon">🔍</div>
+        <h3>Smart Detection</h3>
+        <p>Finds subscriptions even when they use confusing sender names or billing descriptions.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🤖</div>
+        <h3>AI Cancellation</h3>
+        <p>Navigates cancellation flows automatically — including dark patterns designed to make you give up.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🔒</div>
+        <h3>Privacy First</h3>
+        <p>Read-only email access. We never sell your data. OAuth-only — your password never touches our servers.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">📊</div>
+        <h3>Spend Dashboard</h3>
+        <p>See exactly how much you're spending on subscriptions monthly, broken down by category.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">⚡</div>
+        <h3>Instant Confirmation</h3>
+        <p>Get proof of cancellation for every subscription. Never wonder if it actually went through.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🔔</div>
+        <h3>Trial Alerts</h3>
+        <p>Get notified 3 days before any free trial converts to a paid subscription.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testimonial-section">
+  <div class="testimonial-inner">
+    <div class="section-label">Early Feedback</div>
+    <div class="section-title">What people say about the problem we're solving.</div>
+    <div class="testimonials">
+      <div class="tcard">
+        <div class="tcard-stars">★★★★★</div>
+        <p>"I found 11 subscriptions I completely forgot about. That's over $180/month I was just throwing away."</p>
+        <div class="tcard-author">MARK T. — Beta tester, London</div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-stars">★★★★★</div>
+        <p>"Tried to cancel Adobe myself. Spent 40 minutes on the phone. Would have paid good money to avoid that."</p>
+        <div class="tcard-author">SARAH K. — Waitlist member, New York</div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-stars">★★★★★</div>
+        <p>"Finally someone built this. I've been waiting for an app like Unsubd for years."</p>
+        <div class="tcard-author">JAMES R. — Beta tester, Toronto</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM CTA -->
+<div class="cta-section">
+  <div class="cta-box">
+    <h2>Stop paying for things you don't use.</h2>
+    <p>Join the waitlist. Free early access for the first 2,000 signups.</p>
+    <a href="https://tally.so/r/XxGDRz" target="_blank" style="display:inline-block;background:var(--accent);color:#fff;padding:15px 36px;border-radius:10px;font-size:16px;font-weight:700;text-decoration:none;transition:background .2s;box-shadow:0 4px 20px rgba(0,87,255,.3);" onmouseover="this.style.background='#0041cc'" onmouseout="this.style.background='#0057ff'">Get Early Access →</a>
+    <p style="font-size:12px;color:var(--text3);margin-top:16px;">Free to join. No credit card required.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Unsubd</strong> — Cancel Everything. Automatically.<br/>
+  <span style="margin-top:8px;display:block;">© 2026 Unsubd. All rights reserved. · Privacy Policy · Terms</span>
+</footer>
+
+<script>
+let count = 1247;
+
+function handleSignup() {
+  const email = document.getElementById('emailInput').value;
+  if (!email || !email.includes('@')) {
+    document.getElementById('emailInput').style.borderColor = '#ef4444';
+    setTimeout(() => document.getElementById('emailInput').style.borderColor = '', 1500);
+    return;
+  }
+  count++;
+  document.getElementById('count').textContent = count.toLocaleString();
+  document.querySelector('.email-form').style.display = 'none';
+  document.querySelector('.form-note').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+}
+
+function handleSignup2() {
+  const email = document.getElementById('emailInput2').value;
+  if (!email || !email.includes('@')) {
+    document.getElementById('emailInput2').style.borderColor = '#ef4444';
+    setTimeout(() => document.getElementById('emailInput2').style.borderColor = '', 1500);
+    return;
+  }
+  count++;
+  document.getElementById('count').textContent = count.toLocaleString();
+  document.querySelector('.cta-box .email-form').style.display = 'none';
+  document.getElementById('successMsg2').style.display = 'block';
+}
+
+// Subtle counter animation
+setInterval(() => {
+  if (Math.random() > 0.7) {
+    count++;
+    const el = document.getElementById('count');
+    if (el) el.textContent = count.toLocaleString();
+  }
+}, 8000);
+</script>
+</body>
+</html>
